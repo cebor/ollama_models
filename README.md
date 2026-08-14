@@ -11,13 +11,14 @@ Ollama Modelfile collection for local AI coding workflows, optimized for two mac
 
 ## Models
 
-| Model | Type | Size | Mac ctx | PC ctx |
-|-------|------|------|---------|--------|
-| gemma4:26b-a4b-it-q4_K_M | MoE | ~18 GB | 16384 | 131072 |
-| gemma4:31b-it-q4_K_M | Dense | ~21 GB | 8192 | 65536 |
-| qwen3.6:35b-a3b-q4_K_M | MoE | ~24 GB | — | 131072|
-| qwen3.8:27b-mlx | Dense | ~18 GB | 8192 | — |
-| qwen3.8:27b-q4_K_M | Dense | ~18 GB | — | 65536 |
+On the Mac the MLX builds are used (Apple Silicon native), on the PC the GGUF quantizations.
+
+| Model | Type | Mac tag | PC tag | Size | Mac ctx | PC ctx |
+|-------|------|---------|--------|------|---------|--------|
+| gemma4:26b | MoE | `26b-mlx` | `26b-a4b-it-q4_K_M` | ~18 GB | 16384 | 131072 |
+| gemma4:31b | Dense | `31b-mlx` | `31b-it-q4_K_M` | ~19–20 GB | 8192 | 65536 |
+| qwen3.6:35b-a3b | MoE | — | `35b-a3b-q4_K_M` | ~24 GB | — | 131072 |
+| qwen3.8:27b | Dense | `27b-mlx` | `27b-q4_K_M` | ~18 GB | 8192 | 65536 |
 
 
 ## Setup
@@ -25,8 +26,8 @@ Ollama Modelfile collection for local AI coding workflows, optimized for two mac
 ### Mac Setup
 ```bash
 # Create custom configs
-ollama create gemma4-26b-coding -f ./mac-m3-24gb/gemma4-26b-a4b-it-q4_K_M.txt
-ollama create gemma4-31b-planning -f ./mac-m3-24gb/gemma4-31b-it-q4_K_M.txt
+ollama create gemma4-26b-coding -f ./mac-m3-24gb/gemma4-26b-mlx.txt
+ollama create gemma4-31b-planning -f ./mac-m3-24gb/gemma4-31b-mlx.txt
 ollama create qwen3.8-27b-planning -f ./mac-m3-24gb/qwen3.8-27b-mlx.txt
 ollama list
 ```
@@ -46,8 +47,8 @@ ollama list
 ollama-modelfiles/
 ├── README.md
 ├── mac-m3-24gb/
-│   ├── gemma4-26b-a4b-it-q4_K_M.txt
-│   ├── gemma4-31b-it-q4_K_M.txt
+│   ├── gemma4-26b-mlx.txt
+│   ├── gemma4-31b-mlx.txt
 │   └── qwen3.8-27b-mlx.txt
 ├── pc-rtx5090-32gb/
 │   ├── gemma4-26b-a4b-it-q4_K_M.txt

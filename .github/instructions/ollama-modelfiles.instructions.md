@@ -18,10 +18,16 @@ Never exceed these values. They are derived from available memory.
 
 | Model | mac-m3-24gb | pc-rtx5090-32gb |
 |-------|-------------|-----------------|
-| gemma4:26b-a4b-it-q4_K_M (MoE, ~18 GB) | 16384 | 131072 |
-| gemma4:31b-it-q4_K_M (Dense, ~21 GB) | 8192 | 65536 |
-| qwen3.6:35b-a3b-q4_K_M (MoE, ~24 GB) | — (PC only) | 131072|
-| qwen3.8:27b (Dense, ~18 GB) — `-mlx` on Mac, `-q4_K_M` on PC | 8192 | 65536 |
+| gemma4:26b (MoE, ~18 GB) | 16384 | 131072 |
+| gemma4:31b (Dense, ~19–20 GB) | 8192 | 65536 |
+| qwen3.6:35b-a3b (MoE, ~24 GB) | — (PC only) | 131072|
+| qwen3.8:27b (Dense, ~18 GB) | 8192 | 65536 |
+
+## Quantization per Machine
+
+- `mac-m3-24gb/`: always use the **MLX** build of a model (`<size>-mlx`) — Apple Silicon native
+- `pc-rtx5090-32gb/`: always use the **GGUF** build (`<size>-q4_K_M` or the model's `-it-q4_K_M` variant)
+- If a model has no MLX build, it stays PC-only
 
 ## Required Parameters
 
@@ -43,12 +49,12 @@ PARAMETER repeat_penalty 1.1
 ## Repo Structure
 
 - Always create files in **both** machine folders when adding or modifying a model
-- Filename pattern: `<model-name>-<variant>.txt` (e.g. `gemma4-26b-moe.txt`)
+- Filename pattern: `<model-name>-<size>-<variant>.txt`, matching the Ollama tag (e.g. `gemma4-26b-mlx.txt` on Mac, `gemma4-26b-a4b-it-q4_K_M.txt` on PC)
 - Never add a model file for only one machine
 
 ## README Conventions
 
 - Keep the Models table in sync with any new `.txt` files added
 - List `num_ctx` values for both machines in the table
-- Include size in Q4_K_M quantization
+- Include the download size of the build actually used per machine
 - Add a note if a model is memory-constrained on Mac
