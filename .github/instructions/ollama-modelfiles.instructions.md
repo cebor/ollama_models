@@ -20,8 +20,8 @@ Never exceed these values. They are derived from available memory.
 |-------|-------------|-----------------|
 | gemma4:26b-a4b-it-q4_K_M (MoE, ~18 GB) | 16384 | 131072 |
 | gemma4:31b-it-q4_K_M (Dense, ~21 GB) | 8192 | 65536 |
-| qwen3.6:27b-q4_K_M (Dense, ~17 GB) | 8192 | 65536 |
 | qwen3.6:35b-a3b-q4_K_M (MoE, ~24 GB) | — (PC only) | 131072|
+| qwen3.8:27b (Dense, ~18 GB) — `-mlx` on Mac, `-q4_K_M` on PC | 8192 | 65536 |
 
 ## Required Parameters
 
