@@ -1,5 +1,5 @@
 FROM qwen3.8:27b-q4_K_M
 
-PARAMETER num_ctx 131072
+PARAMETER num_ctx 196608
 PARAMETER temperature 0.5
 PARAMETER repeat_penalty 1.1
