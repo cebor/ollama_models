@@ -1,9 +1,7 @@
----
-description: "Use when creating, editing, or reviewing Ollama Modelfiles (.txt) or updating the README. Enforces hardware-aware context window limits, required parameters, repo structure, and documentation conventions for the mac-m3-24gb and pc-rtx5090-32gb machines."
-applyTo: "**/*.txt"
----
-
 # Ollama Modelfile Conventions
+
+This repo holds Ollama Modelfiles for two local machines. Follow these conventions when
+creating, editing, or reviewing a Modelfile (`.txt`) or the README.
 
 ## Hardware Specs (source of truth)
 
@@ -21,7 +19,7 @@ Never exceed these values. They are derived from available memory.
 | gemma4:26b (MoE, ~18 GB) | 16384 | 131072 |
 | gemma4:31b (Dense, ~19–20 GB) | 8192 | 65536 |
 | qwen3.6:35b-a3b (MoE, ~24 GB) | — (PC only) | 131072|
-| qwen3.8:27b (Dense, ~18 GB) | 8192 | 65536 |
+| qwen3.8:27b (Dense, ~24 GB) | 8192 | 196608 |
 
 ## Quantization per Machine
 
@@ -31,20 +29,24 @@ Never exceed these values. They are derived from available memory.
 
 ## Required Parameters
 
-Every Modelfile must include all four parameters in this order:
+A Modelfile contains exactly this — nothing else:
 
 ```
 FROM <base-model>
 
 PARAMETER num_ctx <value>
-PARAMETER temperature <value>
-PARAMETER repeat_penalty 1.1
 ```
 
-- `repeat_penalty` is fixed at `1.1` across all files
-- `temperature` depends on model type:
-  - **coding models** (MoE, e.g. `*-moe.txt`): `0.2` — deterministic, precise output
-  - **planning models** (Dense, e.g. `*-dense.txt`): `0.5` — more creative reasoning
+No further `PARAMETER` lines. Sampling (temperature, repeat penalty, top_p, ...) is left to
+the base model and the client, so it is never pinned here.
+
+## Aliases
+
+Models are created as `ollama create <model>-<size>-<moe|dense>`. The suffix names the
+**architecture** from the context table above, not an intended use case:
+
+- MoE build → `-moe` (e.g. `gemma4-26b-moe`, `qwen3.6-35b-moe`)
+- Dense build → `-dense` (e.g. `gemma4-31b-dense`, `qwen3.8-27b-dense`)
 
 ## Repo Structure
 
@@ -58,3 +60,4 @@ PARAMETER repeat_penalty 1.1
 - List `num_ctx` values for both machines in the table
 - Include the download size of the build actually used per machine
 - Add a note if a model is memory-constrained on Mac
+- Keep the `ollama create` commands and the Copilot Chat model list on the alias scheme above
