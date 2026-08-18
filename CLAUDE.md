@@ -21,6 +21,8 @@ Never exceed these values. They are derived from available memory.
 | qwen3.6:35b-a3b (MoE, ~24 GB) | — (PC only) | 131072|
 | qwen3.8:27b (Dense, ~24 GB) | 8192 | 196608 |
 
+For qwen3.8 the limits apply to both the `-think` and the `-instruct` variant.
+
 ## Quantization per Machine
 
 - `mac-m3-24gb/`: always use the **MLX** build of a model (`<size>-mlx`) — Apple Silicon native
@@ -29,7 +31,7 @@ Never exceed these values. They are derived from available memory.
 
 ## Required Parameters
 
-A Modelfile contains exactly this — nothing else:
+`num_ctx` is mandatory in every Modelfile:
 
 ```
 FROM <base-model>
@@ -37,8 +39,21 @@ FROM <base-model>
 PARAMETER num_ctx <value>
 ```
 
-No further `PARAMETER` lines. Sampling (temperature, repeat penalty, top_p, ...) is left to
-the base model and the client, so it is never pinned here.
+Sampling is pinned **only** when the vendor publishes recommended values for the model. Otherwise
+it is left to the base model and the client — never invent values. Ollama accepts these keys as
+`PARAMETER`: `temperature`, `top_p`, `top_k`, `min_p`, `repeat_penalty`, `repeat_last_n`,
+`num_ctx`, `num_predict`, `num_gpu`, `seed`, `stop`. Anything else (notably `presence_penalty`
+and `frequency_penalty`) is API-only and must not be put in a Modelfile — document it as a client
+setting instead.
+
+### Vendor recommendations
+
+**qwen3.8** (`repetition_penalty` maps to Ollama's `repeat_penalty`):
+
+| Mode | temperature | top_p | top_k | min_p | repeat_penalty | presence_penalty |
+|------|-------------|-------|-------|-------|----------------|------------------|
+| Thinking | 1.0 | 0.95 | 20 | 0.0 | 1.0 | 0.0 |
+| Instruct | 0.7 | 0.80 | 20 | 0.0 | 1.0 | 1.5 — client-side only |
 
 ## Aliases
 
@@ -46,12 +61,17 @@ Models are created as `ollama create <model>-<size>-<moe|dense>`. The suffix nam
 **architecture** from the context table above, not an intended use case:
 
 - MoE build → `-moe` (e.g. `gemma4-26b-moe`, `qwen3.6-35b-moe`)
-- Dense build → `-dense` (e.g. `gemma4-31b-dense`, `qwen3.8-27b-dense`)
+- Dense build → `-dense` (e.g. `gemma4-31b-dense`)
+
+Exception: if a model publishes separate sampling sets for thinking and non-thinking mode, the
+mode replaces the architecture suffix — `-think` / `-instruct` (e.g. `qwen3.8-27b-think`). Note
+that the alias only pins the sampling; the mode itself is switched with `think` in the API or
+`/set think` / `/set nothink` in the CLI.
 
 ## Repo Structure
 
 - Always create files in **both** machine folders when adding or modifying a model
-- Filename pattern: `<model-name>-<size>-<variant>.txt`, matching the Ollama tag (e.g. `gemma4-26b-mlx.txt` on Mac, `gemma4-26b-a4b-it-q4_K_M.txt` on PC)
+- Filename pattern: `<model-name>-<size>-<variant>[-<mode>].txt`, matching the Ollama tag plus the mode suffix where one exists (e.g. `gemma4-26b-mlx.txt` on Mac, `qwen3.8-27b-q4_K_M-think.txt` on PC)
 - Never add a model file for only one machine
 
 ## README Conventions
