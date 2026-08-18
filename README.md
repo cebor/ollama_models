@@ -26,19 +26,19 @@ On the Mac the MLX builds are used (Apple Silicon native), on the PC the GGUF qu
 ### Mac Setup
 ```bash
 # Create custom configs
-ollama create gemma4-26b-coding -f ./mac-m3-24gb/gemma4-26b-mlx.txt
-ollama create gemma4-31b-planning -f ./mac-m3-24gb/gemma4-31b-mlx.txt
-ollama create qwen3.8-27b-planning -f ./mac-m3-24gb/qwen3.8-27b-mlx.txt
+ollama create gemma4-26b-moe -f ./mac-m3-24gb/gemma4-26b-mlx.txt
+ollama create gemma4-31b-dense -f ./mac-m3-24gb/gemma4-31b-mlx.txt
+ollama create qwen3.8-27b-dense -f ./mac-m3-24gb/qwen3.8-27b-mlx.txt
 ollama list
 ```
 
 ### PC Setup
 ```bash
 # Create custom configs
-ollama create gemma4-26b-coding -f ./pc-rtx5090-32gb/gemma4-26b-a4b-it-q4_K_M.txt
-ollama create gemma4-31b-planning -f ./pc-rtx5090-32gb/gemma4-31b-it-q4_K_M.txt
-ollama create qwen3.6-35b-coding -f ./pc-rtx5090-32gb/qwen3.6-35b-a3b-q4_K_M.txt
-ollama create qwen3.8-27b-planning -f ./pc-rtx5090-32gb/qwen3.8-27b-q4_K_M.txt
+ollama create gemma4-26b-moe -f ./pc-rtx5090-32gb/gemma4-26b-a4b-it-q4_K_M.txt
+ollama create gemma4-31b-dense -f ./pc-rtx5090-32gb/gemma4-31b-it-q4_K_M.txt
+ollama create qwen3.6-35b-moe -f ./pc-rtx5090-32gb/qwen3.6-35b-a3b-q4_K_M.txt
+ollama create qwen3.8-27b-dense -f ./pc-rtx5090-32gb/qwen3.8-27b-q4_K_M.txt
 ollama list
 ```
 
@@ -64,16 +64,16 @@ ollama-modelfiles/
 | Parameter | Value | Description |
 |-----------|-------|-------------|
 | `num_ctx` | varies by model/hardware | Maximum context length in tokens |
-| `temperature` | 0.2 (coding) / 0.5 (planning) | Coding = deterministic output; Planning = more creative reasoning |
-| `repeat_penalty` | 1.1 | Prevents repetitive outputs |
+
+Sampling settings (temperature, repeat penalty, ...) are deliberately not set in the Modelfiles — they stay with the base model or the client.
 
 ## VS Code Copilot Chat
 
 After setup, select the desired model in Copilot Chat:
-- `gemma4-26b-coding`
-- `gemma4-31b-planning`
-- `qwen3.6-35b-coding` *(PC only)*
-- `qwen3.8-27b-planning`
+- `gemma4-26b-moe`
+- `gemma4-31b-dense`
+- `qwen3.6-35b-moe` *(PC only)*
+- `qwen3.8-27b-dense`
 
 ## Scripts
 
