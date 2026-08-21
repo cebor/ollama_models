@@ -1,6 +1,6 @@
 FROM qwen3.6:35b-a3b-q4_K_M
 
-PARAMETER num_ctx 196608
+PARAMETER num_ctx 262144
 PARAMETER temperature 0.6
 PARAMETER top_p 0.95
 PARAMETER top_k 20
