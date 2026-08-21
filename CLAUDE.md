@@ -18,7 +18,7 @@ Never exceed these values. They are derived from available memory.
 |-------|-------------|-----------------|
 | gemma4:26b (MoE, ~18 GB) | 16384 | 131072 |
 | gemma4:31b (Dense, ~19–20 GB) | 8192 | 65536 |
-| qwen3.6:35b-a3b (MoE, ~24 GB) | — (PC only) | 131072|
+| qwen3.6:35b-a3b (MoE, ~24 GB) | — (PC only) | 196608 |
 | qwen3.8:27b (Dense, ~24 GB) | 8192 | 196608 |
 
 For qwen3.8 the limits apply to both the `-think` and the `-instruct` variant.
@@ -42,18 +42,33 @@ PARAMETER num_ctx <value>
 Sampling is pinned **only** when the vendor publishes recommended values for the model. Otherwise
 it is left to the base model and the client — never invent values. Ollama accepts these keys as
 `PARAMETER`: `temperature`, `top_p`, `top_k`, `min_p`, `repeat_penalty`, `repeat_last_n`,
-`num_ctx`, `num_predict`, `num_gpu`, `seed`, `stop`. Anything else (notably `presence_penalty`
-and `frequency_penalty`) is API-only and must not be put in a Modelfile — document it as a client
-setting instead.
+`presence_penalty`, `frequency_penalty`, `num_ctx`, `num_predict`, `num_gpu`, `seed`, `stop`.
+
+`presence_penalty` and `frequency_penalty` are Modelfile parameters, not API-only — verified on
+Ollama 0.32.14, `ollama create` accepts them and `ollama show --parameters` lists them. When in
+doubt about a key, test it with a throwaway `ollama create` instead of guessing.
+
+Where sampling is pinned, list the `PARAMETER` lines in this order: `num_ctx`, `temperature`,
+`top_p`, `top_k`, `min_p`, `presence_penalty`, `repeat_penalty`.
 
 ### Vendor recommendations
 
-**qwen3.8** (`repetition_penalty` maps to Ollama's `repeat_penalty`):
+Qwen publishes these under HF names — `repetition_penalty` maps to Ollama's `repeat_penalty`, the
+rest match one to one.
 
-| Mode | temperature | top_p | top_k | min_p | repeat_penalty | presence_penalty |
-|------|-------------|-------|-------|-------|----------------|------------------|
-| Thinking | 1.0 | 0.95 | 20 | 0.0 | 1.0 | 0.0 |
-| Instruct | 0.7 | 0.80 | 20 | 0.0 | 1.0 | 1.5 — client-side only |
+**qwen3.6** (single set, no separate thinking/non-thinking values — the alias therefore stays
+`-moe`):
+
+| temperature | top_p | top_k | min_p | presence_penalty | repeat_penalty |
+|-------------|-------|-------|-------|------------------|----------------|
+| 0.6 | 0.95 | 20 | 0.0 | 0.0 | 1.0 |
+
+**qwen3.8**:
+
+| Mode | temperature | top_p | top_k | min_p | presence_penalty | repeat_penalty |
+|------|-------------|-------|-------|-------|------------------|----------------|
+| Thinking | 1.0 | 0.95 | 20 | 0.0 | 0.0 | 1.0 |
+| Instruct | 0.7 | 0.80 | 20 | 0.0 | 1.5 | 1.0 |
 
 ## Aliases
 
