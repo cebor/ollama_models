@@ -19,6 +19,7 @@ Never exceed these values. They are derived from available memory.
 | gemma4:26b (MoE, ~18 GB) | 16384 | 131072 |
 | gemma4:31b (Dense, ~19–20 GB) | 8192 | 65536 |
 | qwen3.6:35b-a3b (MoE, ~28 GB) | — (PC only) | 262144 |
+| ornith-1.5:35b (MoE) | — (PC only) | 262144 |
 | qwen3.8:27b (Dense, ~29 GB) | 8192 | 196608 |
 
 For qwen3.8 the limits apply to both the `-think` and the `-instruct` variant.
@@ -69,6 +70,9 @@ rest match one to one.
 |------|-------------|-------|-------|-------|------------------|----------------|
 | Thinking | 1.0 | 0.95 | 20 | 0.0 | 0.0 | 1.0 |
 | Instruct | 0.7 | 0.80 | 20 | 0.0 | 1.5 | 1.0 |
+
+**ornith-1.5** has no published set of its own. It currently reuses the qwen3.6 values by
+decision, not by vendor recommendation — replace them once the vendor publishes its own.
 
 ## Aliases
 
