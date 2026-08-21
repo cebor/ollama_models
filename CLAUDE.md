@@ -18,8 +18,7 @@ Never exceed these values. They are derived from available memory.
 |-------|-------------|-----------------|
 | gemma4:26b (MoE, ~18 GB) | 16384 | 131072 |
 | gemma4:31b (Dense, ~19–20 GB) | 8192 | 65536 |
-| qwen3.6:35b-a3b (MoE, ~28 GB) | — (PC only) | 262144 |
-| ornith-1.5:35b (MoE) | — (PC only) | 262144 |
+| ornith-1.5:35b (MoE, ~26 GB) | — (PC only) | 262144 |
 | qwen3.8:27b (Dense, ~29 GB) | 8192 | 196608 |
 
 For qwen3.8 the limits apply to both the `-think` and the `-instruct` variant.
@@ -57,13 +56,6 @@ Where sampling is pinned, list the `PARAMETER` lines in this order: `num_ctx`, `
 Qwen publishes these under HF names — `repetition_penalty` maps to Ollama's `repeat_penalty`, the
 rest match one to one.
 
-**qwen3.6** (single set, no separate thinking/non-thinking values — the alias therefore stays
-`-moe`):
-
-| temperature | top_p | top_k | min_p | presence_penalty | repeat_penalty |
-|-------------|-------|-------|-------|------------------|----------------|
-| 0.6 | 0.95 | 20 | 0.0 | 0.0 | 1.0 |
-
 **qwen3.8**:
 
 | Mode | temperature | top_p | top_k | min_p | presence_penalty | repeat_penalty |
@@ -71,15 +63,21 @@ rest match one to one.
 | Thinking | 1.0 | 0.95 | 20 | 0.0 | 0.0 | 1.0 |
 | Instruct | 0.7 | 0.80 | 20 | 0.0 | 1.5 | 1.0 |
 
-**ornith-1.5** has no published set of its own. It currently reuses the qwen3.6 values by
-decision, not by vendor recommendation — replace them once the vendor publishes its own.
+**ornith-1.5** has no published set of its own. The values pinned for it are:
+
+| temperature | top_p | top_k | min_p | presence_penalty | repeat_penalty |
+|-------------|-------|-------|-------|------------------|----------------|
+| 0.6 | 0.95 | 20 | 0.0 | 0.0 | 1.0 |
+
+These are pinned by hand and reused across its variants, not by vendor recommendation — replace
+them once the vendor publishes its own.
 
 ## Aliases
 
 Models are created as `ollama create <model>-<size>-<moe|dense>`. The suffix names the
 **architecture** from the context table above, not an intended use case:
 
-- MoE build → `-moe` (e.g. `gemma4-26b-moe`, `qwen3.6-35b-moe`)
+- MoE build → `-moe` (e.g. `gemma4-26b-moe`, `ornith-1.5-35b-moe`)
 - Dense build → `-dense` (e.g. `gemma4-31b-dense`)
 
 Exception: if a model publishes separate sampling sets for thinking and non-thinking mode, the
