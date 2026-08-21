@@ -17,8 +17,8 @@ On the Mac the MLX builds are used (Apple Silicon native), on the PC the GGUF qu
 |-------|------|---------|--------|------|---------|--------|
 | gemma4:26b | MoE | `26b-mlx` | `26b-a4b-it-q4_K_M` | ~18 GB | 16384 | 131072 |
 | gemma4:31b | Dense | `31b-mlx` | `31b-it-q4_K_M` | ~19–20 GB | 8192 | 65536 |
-| qwen3.6:35b-a3b | MoE | — | `35b-a3b-q4_K_M` | ~24 GB | — | 262144 |
-| qwen3.8:27b | Dense | `27b-mlx` | `27b-q4_K_M` | ~24 GB | 8192 | 196608 |
+| qwen3.6:35b-a3b | MoE | — | `35b-a3b-q4_K_M` | ~28 GB | — | 262144 |
+| qwen3.8:27b | Dense | `27b-mlx` | `27b-q4_K_M` | ~29 GB | 8192 | 196608 |
 
 qwen3.8 exists as two aliases — `-think` and `-instruct` — sharing the same build and context length but pinning the sampling values Qwen recommends per mode.
 

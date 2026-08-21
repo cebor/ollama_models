@@ -18,8 +18,8 @@ Never exceed these values. They are derived from available memory.
 |-------|-------------|-----------------|
 | gemma4:26b (MoE, ~18 GB) | 16384 | 131072 |
 | gemma4:31b (Dense, ~19–20 GB) | 8192 | 65536 |
-| qwen3.6:35b-a3b (MoE, ~24 GB) | — (PC only) | 262144 |
-| qwen3.8:27b (Dense, ~24 GB) | 8192 | 196608 |
+| qwen3.6:35b-a3b (MoE, ~28 GB) | — (PC only) | 262144 |
+| qwen3.8:27b (Dense, ~29 GB) | 8192 | 196608 |
 
 For qwen3.8 the limits apply to both the `-think` and the `-instruct` variant.
 
