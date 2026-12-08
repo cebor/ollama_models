@@ -16,12 +16,15 @@ Never exceed these values. They are derived from available memory.
 
 | Model | mac-m3-24gb | pc-rtx5090-32gb |
 |-------|-------------|-----------------|
-| gemma4:26b (MoE, ~18 GB) | 16384 | 131072 |
-| gemma4:31b (Dense, ~19–20 GB) | 8192 | 65536 |
 | ornith-1.5:35b (MoE, ~26 GB) | — (PC only) | 262144 |
 | qwen3.8:27b (Dense, ~29 GB) | 8192 | 196608 |
+| qwen4:35b-a3b (MoE, ~37 GB) | — (PC only) | 262144 |
 
-For qwen3.8 the limits apply to both the `-think` and the `-instruct` variant.
+For qwen3.8 and qwen4 the limits apply to both the `-think` and the `-instruct` variant.
+
+qwen4 on the PC: 262144 is the highest context that stays at 100% GPU in `ollama ps` (verified on
+Ollama 0.40.21 with a ~244k-token prompt, ~31.9 GB VRAM in use); 278528 already spills to CPU.
+On the Mac it does not fit — the smallest MLX build (`35b-a3b-nvfp4`) is 36 GB.
 
 ## Quantization per Machine
 
@@ -56,7 +59,7 @@ Where sampling is pinned, list the `PARAMETER` lines in this order: `num_ctx`, `
 Qwen publishes these under HF names — `repetition_penalty` maps to Ollama's `repeat_penalty`, the
 rest match one to one.
 
-**qwen3.8**:
+**qwen3.8** and **qwen4** (identical sets):
 
 | Mode | temperature | top_p | top_k | min_p | presence_penalty | repeat_penalty |
 |------|-------------|-------|-------|-------|------------------|----------------|
@@ -77,8 +80,8 @@ them once the vendor publishes its own.
 Models are created as `ollama create <model>-<size>-<moe|dense>`. The suffix names the
 **architecture** from the context table above, not an intended use case:
 
-- MoE build → `-moe` (e.g. `gemma4-26b-moe`, `ornith-1.5-35b-moe`)
-- Dense build → `-dense` (e.g. `gemma4-31b-dense`)
+- MoE build → `-moe` (e.g. `ornith-1.5-35b-moe`)
+- Dense build → `-dense`
 
 Exception: if a model publishes separate sampling sets for thinking and non-thinking mode, the
 mode replaces the architecture suffix — `-think` / `-instruct` (e.g. `qwen3.8-27b-think`). Note
@@ -88,7 +91,7 @@ that the alias only pins the sampling; the mode itself is switched with `think` 
 ## Repo Structure
 
 - Always create files in **both** machine folders when adding or modifying a model
-- Filename pattern: `<model-name>-<size>-<variant>[-<mode>].txt`, matching the Ollama tag plus the mode suffix where one exists (e.g. `gemma4-26b-mlx.txt` on Mac, `qwen3.8-27b-q4_K_M-think.txt` on PC)
+- Filename pattern: `<model-name>-<size>-<variant>[-<mode>].txt`, matching the Ollama tag plus the mode suffix where one exists (e.g. `qwen3.8-27b-mlx-think.txt` on Mac, `qwen3.8-27b-q4_K_M-think.txt` on PC)
 - Never add a model file for only one machine
 
 ## README Conventions
